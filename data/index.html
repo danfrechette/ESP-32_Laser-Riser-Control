@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Bed Leveling Tool</title>
+
+		<link rel="icon" type="image/svg+xml" href="/fav.svg">
+
+		<script>
+			(function preloadTheme() {
+				const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+				const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+				document.documentElement.setAttribute('data-bs-theme', savedTheme);
+			})();
+		</script>
+
+		<link rel="stylesheet" href="./css/site.css">
+
+		<link rel="stylesheet" href="./css/bootstrap.min.css"
+      		onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css'">
+
+		<link rel="stylesheet" href="./css/sweetalert2.min.css"
+      		onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/sweetalert2@11.26.17/dist/sweetalert2.min.css'">
+
+	</head>
+
+	<body class="text-center py-0">
+        <div class="container-fluid py-0 text-center">
+			<h2 class="mb-0">Bed Leveling Tool</h2>
+			<h6 class="mb-0">
+				<span id="pageTitle">Creality Falcon 2</span>
+			</h6>
+
+			<div class="d-flex justify-content-center align-items-center d-none">
+                <div class="form-check form-switch d-flex align-items-center gap-2 mb-3">
+                    <input class="form-check-input hidden" type="checkbox" id="darkModeToggle" aria-label="Toggle dark mode">
+                    <label class="form-check-label " for="darkModeToggle" id="darkModeLabel">Dark Mode</label>
+                </div>
+            </div>
+		</div>
+
+		<div class="container-fluid py-2 text-center">
+			<div class="container border border-3 rounded p-2 mb-2 mx-auto">
+				<h6 class="mb-1">Homing Offset</h6>
+				<div class="list-group mb-1">
+
+					<div class="input-group mb-2">
+						<span class="input-group-text">
+							<input id="mode0" type="radio" data-mode="modeOff1" class="form-check-input mt-0" name="mode" value="0">
+						</span>
+						<label id="homeOffset01" class="form-control d-flex align-items-center m-0" for="mode0">&nbsp;</label>
+					</div>
+
+					<div class="input-group mb-2">
+						<span class="input-group-text">
+							<input id="mode1" type="radio" data-mode="modeOff2" class="form-check-input mt-0" name="mode" value="1">
+						</span>
+						<label id="homeOffset02" class="form-control d-flex align-items-center m-0" for="mode1">&nbsp;</label>
+					</div>
+
+					<div class="input-group mb-2">
+						<span class="input-group-text">
+							<input id="mode2" type="radio" data-mode="modeOff3" class="form-check-input mt-0" name="mode" value="2">
+						</span>
+						<label id="homeOffset03" class="form-control d-flex align-items-center m-0" for="mode2">&nbsp;</label>
+					</div>
+				</div>
+
+				<div class="row mb-0">
+					<div class="btn-sm col-12 col-md-6 col-lg-3 mx-auto w-50 d-inline-flex align-items-center justify-content-center">
+						<button id="commit-btn" type="button" class="fw-bold btn btn-sm btn-success btn-md w-100 disabled" aria-disabled="true">Commit</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="container border border-3 rounded p-3 my-3 mx-auto">
+				<h6 class="fw-bold mb-2">Step Distance</h6>
+
+				<div class="input-group mb-2">
+					<span id="step-Top" data-mode="stepTop" class="input-group-text" title="Move To Top">
+						<i class="icon up_max_icon m-0 p-0" aria-hidden="true"></i>
+					</span>
+					<span id="step-Up"  data-mode="stepUp"  class="input-group-text cursor-pointer" title="Step To Up">
+						<i class="icon up_step_icon m-0 p-0" aria-hidden="true"></i>
+					</span>
+
+					<input type="number" step="0.1" min="0" id="step-distance"	class="form-control text-center fw-bold" placeholder="mm" value="0.5">
+
+					<span id="step-Dn"  data-mode="stepDwn" class="input-group-text cursor-pointer" title="Step To Down">
+						<i class="icon down_step_icon m-0 p-0" aria-hidden="true"></i>
+					</span>
+					<span id="step-Bot" data-mode="stepBot" class="input-group-text cursor-pointer"  title="Move To Bottom">
+						<i class="icon down_max_icon m-0 p-0" aria-hidden="true"></i></span>
+				</div>
+			</div>
+
+			<div class="container border border-3 rounded p-2 mb-2 mx-auto">
+				<div class="input-group mb-2" data-mode="powerA">
+					<span id="cbutton-A" class="input-group-text"><i class="power-toggle icon m-0 p-0" aria-hidden="true"></i></span>
+					<button id="cbutton-powerA" type="button" class="form-control d-flex align-items-center m-0 p-0 ps-2">&nbsp;</button>
+				</div>
+
+				<div class="input-group mb-2" data-mode="powerB">
+					<span id="cbutton-B" class="input-group-text"><i class="icon power-toggle m-0 p-0" aria-hidden="true"></i></span>
+					<button id="cbutton-powerB" type="button" class="form-control d-flex align-items-center m-0 p-0 ps-2">&nbsp;</button>
+				</div>
+
+				<div class="input-group mb-2" data-mode="powerC">
+					<span id="cbutton-C" class="input-group-text"><i class="icon power-toggle m-0 p-0" aria-hidden="true"></i></span>
+					<button id="cbutton-powerC" type="button" class="form-control d-flex align-items-center m-0 p-0 ps-2">&nbsp;</button>
+				</div>
+				<div class="input-group mb-2" data-mode="powerD">
+					<span id="cbutton-D" class="input-group-text"><i class="icon power-toggle m-0 p-0" aria-hidden="true"></i></span>
+					<button id="cbutton-powerD" type="button" class="form-control d-flex align-items-center m-0 p-0 ps-2">&nbsp;</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="row mb-0">
+			<div class="col-12 col-md-6 col-lg-3 mx-auto">
+				<button id="settings-btn" class="fw-bold btn btn-primary btn-sm w-50 d-inline-flex align-items-center justify-content-center gap-1"
+			  		    onclick="window.location.href='./Preferences.html'">
+					<i class="tool_icon" aria-hidden="true"></i>
+					<span>Settings</span>
+				</button>
+			</div>
+		</div>
+
+		<script src="./js/site.js"></script>
+		<script src="./js/jquery-3.7.1.min.js" onerror="loadFallback('jquery')"></script>
+		<script src="./js/bootstrap.bundle.min.js" onerror="loadFallback('bootstrap')"></script>
+		<script src="./js/sweetalert2.all.min.js" onerror="loadFallback('sweetalert')"></script>
+
+		<script>
+			let selectedMode = null;
+			let commitBtn = $('#commit-btn');
+
+			document.addEventListener("DOMContentLoaded", async() => {
+				await loadConfig();
+				console.log("PageTitle: " + window.cfgSelected.pageTitle);
+
+				document.getElementById("pageTitle").textContent = window.cfgSelected.pageTitle;
+
+				setHomeOffsets("homeOffset01", window.cfgSelected.HomeOffset1Lbl, window.cfgSelected.HomeOffset1Val);
+				setHomeOffsets("homeOffset02", window.cfgSelected.HomeOffset2Lbl, window.cfgSelected.HomeOffset2Val);
+				setHomeOffsets("homeOffset03", window.cfgSelected.HomeOffset3Lbl, window.cfgSelected.HomeOffset3Val);
+
+				setPowerOptions("cbutton-powerA", window.cfgSelected.powerLabelA ,window.cfgSelected.power_option_A);
+				setPowerOptions("cbutton-powerB", window.cfgSelected.powerLabelB ,window.cfgSelected.power_option_B);
+				setPowerOptions("cbutton-powerC", window.cfgSelected.powerLabelC, window.cfgSelected.power_option_C);
+				setPowerOptions("cbutton-powerD", window.cfgSelected.powerLabelD, window.cfgSelected.power_option_D);
+
+				commitBtn.addClass('disabled').attr('aria-disabled', 'true');
+			});
+
+			function setHomeOffsets(id, label, value) {
+				const span =$("[id=" + id + "]");
+
+				if (!label || !value) {
+					span.parent('div').hide();
+					return;
+				}
+				else { span.parent('div').show(); }
+
+				span.text(`${label} (${value}mm)`);
+			}
+
+			$('input[name="mode"]').on('change', function () {
+				selectedMode = $(this).val();
+				commitBtn.removeClass('disabled').removeAttr('aria-disabled');
+			});
+
+			$('#commit-btn').on('click', function (e) {
+				e.preventDefault();
+				if (selectedMode) startJob(selectedMode);
+				commitBtn.addClass('disabled').attr('aria-disabled', 'true');
+				$('input[name="mode"]').prop('checked', true);
+			});
+
+			function setPowerOptions(id, label, value) {
+				const $btn = $("#" + id);
+				const $row = $btn.closest(".input-group");
+				const $icon = $row.find("i");
+
+				if (!label) {
+					$row.hide();
+					return;
+				}
+
+				$row.show();
+				$btn.text(label);
+
+				// Reset all icon states first
+				$icon.removeClass("power_on_icon");
+				$icon.removeClass("power_off_icon");
+
+				if (value === false) {
+					$icon.addClass("power_on_icon");
+				} else {
+					$icon.addClass("power_off_icon");
+				}
+			}
+
+			$('button[id^="cbutton-"], span[id^="cbutton-"]').on('click', function () {
+				const row = $(this).closest(".input-group");
+				const icon = row.find("i");
+				const mode = row.data('mode');
+
+				if (icon.hasClass("power_on_icon")) {
+					icon.removeClass("power_on_icon").addClass("power_off_icon");
+				} else {
+					icon.removeClass("power_off_icon").addClass("power_on_icon");
+				}
+				startJob(mode);
+			});
+
+
+			$('span[id^="step-"]').on('click', function () {
+				let dist = +parseFloat(document.getElementById("step-distance").value);
+				const mode = $(this).data('mode');
+				startJob(mode,dist);
+			});
+
+			let pollCount = 0;
+
+			function startJob(mode, dist = 0.0) {
+				console.log ("Mode: " + mode);
+				Swal.fire({
+					title: 'Processing…',
+					text: 'Please wait while action completes.',
+					allowOutsideClick: false,
+					allowEscapeKey: false,
+					showConfirmButton: false,
+					customClass: { popup: 'swal-small' },
+					didOpen: () => {
+						Swal.showLoading();
+						pollCount=0;
+						ajaxActionCall(mode, dist)
+							.then((result) => { pollJobStatus(); })
+
+					}
+				});
+			}
+
+			function pollJobStatus() {
+				pollCount++;
+  				console.log(`pollJobStatus called ${pollCount} times`);
+
+				$.ajax({
+					url: '/job-status',
+					method: 'GET',
+					dataType: 'json'
+				})
+				.done(function (data) {
+					console.log("DataState: " + data.state);
+
+					if (data.state === 'running') {
+						setTimeout(pollJobStatus, 300);
+					} else {
+						Swal.close();
+					}
+				})
+				.fail(function (jqXHR, textStatus, errorThrown) {
+					SwalError(); // You can inspect jqXHR/status if needed
+				});
+			}
+
+			function ajaxActionCall(mode, dist = 0.0) {
+				if (!mode) return Promise.reject("No mode selected");
+
+				let m = '/home?mode=' + encodeURIComponent(mode) + '&dist=' + encodeURIComponent(dist);
+
+				return fetch(m , {
+					method: 'POST',
+					headers: { 'Accept': 'application/json' }
+				})
+				.then(async (res) => {
+					const ct = res.headers.get('content-type') || '';
+					return ct.includes('application/json')
+						? await res.json()
+						: await res.text();
+				});
+			}
+
+		</script>
+	</body>
+</html>

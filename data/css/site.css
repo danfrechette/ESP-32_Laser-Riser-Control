@@ -1,0 +1,54 @@
+.swal-small {
+    padding: 0.75rem !important;
+    font-size: 0.85rem !important;
+    width: auto !important;
+    max-width: 300px !important; /* adjust as needed */
+}
+
+.input-group-text i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+[data-bs-theme="dark"] .border-dark {
+    border-color: #bbb !important;
+}
+
+[data-bs-theme="dark"] .list-group-item {
+    background-color: var(--bs-dark-bg-subtle);
+    color: var(--bs-light);
+}
+
+input[type=number] {
+    -webkit-appearance: auto;
+    appearance: auto;
+}
+
+
+.icon {
+    width: 25px; height: 25px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: inline-block;
+    cursor: pointer !important;
+}
+
+.up_max_icon    { background-image: url("../img/Up_Max.svg"); }
+.up_step_icon   { background-image: url("../img/Up_Step.svg"); }
+.down_max_icon  { background-image: url("../img/Down_Max.svg"); }
+.down_step_icon { background-image: url("../img/DownStep.svg"); }
+.power_on_icon  { background-image: url("../img/On.svg"); }
+.power_off_icon { background-image: url("../img/Off.svg"); }
+.tool_icon      { background-image: url("../img/tools.svg"); }
+.microstep_icon { background-image: url("../img/MicroSteps.svg"); }
+
+
+
+[data-bs-theme="dark"] [class*="_icon"] {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+}
+
+body.dark-mode  { background-color: #121212; color: #e0e0e0; }
+.card.dark-mode { background-color: #1e1e1e; color: #e0e0e0; }
